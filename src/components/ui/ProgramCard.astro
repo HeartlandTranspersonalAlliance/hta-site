@@ -1,0 +1,87 @@
+---
+import { Icon } from 'astro-icon/components';
+import { twMerge } from 'tailwind-merge';
+import Button from '~/components/ui/Button.astro';
+
+export interface Props {
+  id?: string;
+  accent?: string;
+  icon?: string;
+  number?: string;
+  label?: string;
+  title: string;
+  headingLevel?: 'h2' | 'h3';
+  description?: string;
+  href?: string;
+  cta?: string;
+  class?: string;
+  descriptionClass?: string;
+}
+
+const {
+  id,
+  accent = 'accent-institutional',
+  icon,
+  number,
+  label,
+  title,
+  headingLevel: Heading = 'h3',
+  description,
+  href,
+  cta,
+  class: className = '',
+  descriptionClass = '',
+} = Astro.props;
+
+const isExternal = href?.startsWith('http://') || href?.startsWith('https://');
+const titleMargin = label ? 'mt-3' : number ? 'mt-8' : icon ? 'mt-5' : 'mt-6';
+---
+
+<article id={id} class={twMerge(`editorial-card program-card ${accent} flex h-full flex-col p-6`, className)}>
+  {
+    number || icon ? (
+      <div class:list={['flex items-start gap-4', number ? 'justify-between' : 'justify-center']}>
+        {number && <span class="font-heading text-4xl font-semibold text-[var(--hta-card-accent)]">{number}</span>}
+        {icon && (
+          <span class="hta-icon-badge !h-12 !w-12" aria-hidden="true">
+            <Icon name={icon} />
+          </span>
+        )}
+      </div>
+    ) : null
+  }
+
+  {
+    label && (
+      <p class="text-center mt-5 text-sm font-bold uppercase tracking-[0.055em] text-[var(--hta-card-accent)]">
+        {label}
+      </p>
+    )
+  }
+
+  <Heading class={twMerge('text-center hta-strong font-heading text-2xl font-semibold leading-tight', titleMargin)}
+    >{title}</Heading
+  >
+
+  {
+    description && (
+      <p class={twMerge('hta-muted readable-copy mt-4 flex-1 text-base leading-relaxed', descriptionClass)}>
+        {description}
+      </p>
+    )
+  }
+
+  {
+    href && cta && (
+      <Button
+        variant="link"
+        href={href}
+        target={isExternal ? '_blank' : undefined}
+        class="mt-6"
+        icon="tabler:arrow-up-right"
+      >
+        {cta}
+      </Button>
+    )
+  }
+</article>

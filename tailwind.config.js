@@ -12,6 +12,17 @@ export default {
         accent: 'var(--aw-color-accent)',
         default: 'var(--aw-color-text-default)',
         muted: 'var(--aw-color-text-muted)',
+        hta: {
+          ink: 'var(--hta-ink)',
+          institutional: 'var(--hta-institutional)',
+          research: 'var(--hta-research)',
+          education: 'var(--hta-education)',
+          harmReduction: 'var(--hta-harm-reduction)',
+          community: 'var(--hta-community)',
+          integration: 'var(--hta-integration)',
+          text: 'var(--hta-text)',
+          muted: 'var(--hta-text-muted)',
+        },
       },
       fontFamily: {
         sans: ['var(--aw-font-sans, ui-sans-serif)', ...defaultTheme.fontFamily.sans],

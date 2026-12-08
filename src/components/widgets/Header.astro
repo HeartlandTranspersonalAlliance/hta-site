@@ -1,7 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Logo from '~/components/Logo.astro';
-import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import ToggleMenu from '~/components/common/ToggleMenu.astro';
 import Button from '~/components/ui/Button.astro';
 
@@ -27,7 +26,6 @@ export interface Props {
   isSticky?: boolean;
   isDark?: boolean;
   isFullWidth?: boolean;
-  showToggleTheme?: boolean;
   showRssFeed?: boolean;
   position?: string;
 }
@@ -39,128 +37,199 @@ const {
   isSticky = false,
   isDark = false,
   isFullWidth = false,
-  showToggleTheme = false,
   showRssFeed = false,
   position = 'center',
 } = Astro.props;
 
 const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
+const navPlacementClass =
+  position === 'left' ? 'lg:mr-auto lg:ml-6' : position === 'right' ? 'lg:ml-auto lg:mr-6' : 'lg:mx-6';
 ---
 
 <header
   class:list={[
     { sticky: isSticky, relative: !isSticky, dark: isDark },
-    'top-0 z-40 flex-none mx-auto w-full border-b border-gray-50/0 transition-[opacity] ease-in-out',
+    'top-0 z-50 flex-none mx-auto w-full transition-[opacity] ease-out',
   ]}
   {...isSticky ? { 'data-aw-sticky-header': true } : {}}
   {...id ? { id } : {}}
 >
-  <div class="absolute inset-0"></div>
-  <div
-    class:list={[
-      'relative text-default py-3 px-3 md:px-6 mx-auto w-full',
-      {
-        'md:flex md:justify-between': position !== 'center',
-      },
-      {
-        'md:grid md:grid-cols-3 md:items-center': position === 'center',
-      },
-      {
-        'max-w-7xl': !isFullWidth,
-      },
-    ]}
-  >
-    <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between']}>
-      <a class="flex items-center" href={getHomePermalink()}>
-        <Logo />
-      </a>
-      <div class="flex items-center md:hidden">
-        <ToggleMenu />
-      </div>
-    </div>
-    <nav
-      class="items-center w-full md:w-auto hidden md:flex md:mx-5 text-default overflow-y-auto overflow-x-hidden md:overflow-y-visible md:overflow-x-auto md:justify-self-center"
-      aria-label="Main navigation"
-    >
-      <ul
-        class="flex flex-col md:flex-row md:self-center w-full md:w-auto text-xl md:text-[0.9375rem] tracking-[0.01rem] font-medium md:justify-center"
-      >
-        {
-          links.map(({ text, href, links }) => (
-            <li class={links?.length ? 'dropdown' : ''}>
-              {links?.length ? (
-                <>
-                  <button
-                    type="button"
-                    class="hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap"
+  <div class="max-w-7xl mx-auto px-3 lg:px-4">
+    <div class:list={['hta-nav-shell relative border-b px-3 lg:px-4 py-2.5', { 'max-w-7xl': !isFullWidth }]}>
+      <div class="flex items-center justify-between gap-3">
+        <a
+          class="hta-logo-plate hta-focus-ring inline-flex shrink-0 items-center rounded-md py-2"
+          aria-label="Heartland Transpersonal Alliance"
+          href={getHomePermalink()}
+        >
+          <Logo />
+        </a>
+
+        <nav
+          class:list={['hidden lg:flex items-center gap-1.5 lg:gap-2', navPlacementClass]}
+          aria-label="Main navigation"
+        >
+          {
+            links.map(({ text, href, links }, linkIndex) => (
+              <div class:list={[links?.length ? 'dropdown relative' : 'relative']}>
+                {links?.length ? (
+                  <>
+                    <button
+                      type="button"
+                      class="hta-nav-link hta-focus-ring inline-flex items-center gap-1 whitespace-nowrap"
+                      aria-haspopup="true"
+                      aria-expanded="false"
+                      aria-controls={`${id}-menu-${linkIndex}`}
+                      data-active={links.some(({ href: href2 }) => href2 === currentPath) ? 'true' : undefined}
+                    >
+                      {text}
+                      <Icon name="tabler:chevron-down" class="h-4 w-4" />
+                    </button>
+                    <ul
+                      id={`${id}-menu-${linkIndex}`}
+                      class="dropdown-menu hta-nav-shell hidden absolute top-[calc(100%+0.4rem)] left-0 rounded-lg border min-w-[210px] shadow-2xl p-1.5 z-20"
+                    >
+                      {links.map(({ text: text2, href: href2 }) => (
+                        <li>
+                          <a
+                            class:list={[
+                              'hta-nav-link hta-focus-ring block whitespace-nowrap rounded-md px-3.5 py-2 text-[0.95rem]',
+                              { 'is-active': href2 === currentPath },
+                            ]}
+                            aria-current={href2 === currentPath ? 'page' : undefined}
+                            href={href2}
+                          >
+                            {text2}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <a
+                    class:list={[
+                      'hta-nav-link hta-focus-ring block whitespace-nowrap',
+                      { 'is-active': href === currentPath },
+                    ]}
+                    aria-current={href === currentPath ? 'page' : undefined}
+                    href={href}
                   >
-                    {text}{' '}
-                    <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden md:inline" />
-                  </button>
-                  <ul class="dropdown-menu md:backdrop-blur-md dark:md:bg-dark rounded md:absolute pl-4 md:pl-0 md:hidden font-medium md:bg-white/90 md:min-w-[200px] drop-shadow-xl">
-                    {links.map(({ text: text2, href: href2 }) => (
-                      <li>
-                        <a
-                          class:list={[
-                            'first:rounded-t last:rounded-b md:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
-                            { 'aw-link-active': href2 === currentPath },
-                          ]}
-                          href={href2}
-                        >
-                          {text2}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <a
-                  class:list={[
-                    'hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap',
-                    { 'aw-link-active': href === currentPath },
-                  ]}
-                  href={href}
-                >
-                  {text}
-                </a>
-              )}
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    <div
-      class:list={[
-        { 'ml-auto rtl:ml-0 rtl:mr-auto': position === 'left' },
-        'hidden md:self-center md:flex items-center md:mb-0 fixed w-full md:w-auto md:static justify-end left-0 rtl:left-auto rtl:right-0 bottom-0 p-3 md:p-0 md:justify-self-end',
-      ]}
-    >
-      <div class="items-center flex justify-between w-full md:w-auto">
-        <div class="flex">
-          {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 md:w-5 md:h-5 md:inline-block" />}
+                    {text}
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-1.5" data-aw-header-actions>
           {
             showRssFeed && (
-              <a
-                class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
-                aria-label="RSS Feed"
-                href={getAsset('/rss.xml')}
-              >
-                <Icon name="tabler:rss" class="w-5 h-5" />
+              <a class="hta-icon-button hta-focus-ring" aria-label="RSS Feed" href={getAsset('/rss.xml')}>
+                <Icon name="tabler:rss" class="h-5 w-5" />
               </a>
             )
           }
+          {
+            actions?.length ? (
+              <span class="flex gap-2 pl-1">
+                {actions.map((btnProps) => (
+                  <Button {...btnProps} class="min-h-11 w-auto whitespace-nowrap px-5 py-2.5 text-sm font-bold" />
+                ))}
+              </span>
+            ) : (
+              ''
+            )
+          }
         </div>
-        {
-          actions?.length ? (
-            <span class="ml-4 rtl:ml-0 rtl:mr-4">
-              {actions.map((btnProps) => (
-                <Button {...btnProps} class="ml-2 py-2.5 px-5.5 md:px-6 font-semibold shadow-none text-sm w-auto" />
-              ))}
-            </span>
-          ) : (
-            ''
-          )
-        }
+
+        <div class="flex items-center lg:hidden">
+          <ToggleMenu class="hta-icon-button hta-focus-ring border-[var(--hta-icon-border)] bg-[var(--hta-icon-bg)]" />
+        </div>
+      </div>
+
+      <div
+        id="mobile-navigation"
+        class="hidden lg:hidden border-t border-[var(--hta-border)] mt-3 pt-3"
+        data-aw-mobile-nav
+      >
+        <nav aria-label="Mobile navigation">
+          <ul class="flex flex-col gap-1.5">
+            {
+              links.map(({ text, href, links }, linkIndex) => (
+                <li>
+                  {!links?.length ? (
+                    <a
+                      class:list={[
+                        'hta-nav-link hta-focus-ring block min-h-11 rounded-md px-3.5 py-3 text-base',
+                        { 'is-active': href === currentPath },
+                      ]}
+                      aria-current={href === currentPath ? 'page' : undefined}
+                      href={href}
+                    >
+                      {text}
+                    </a>
+                  ) : (
+                    <details
+                      id={`${id}-mobile-disclosure-${linkIndex}`}
+                      class="group rounded-lg border border-[var(--hta-border)] bg-[var(--hta-surface)]"
+                      data-aw-disclosure
+                    >
+                      <summary
+                        class="hta-nav-link hta-focus-ring flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md px-3.5 py-3 text-base"
+                        role="button"
+                        aria-expanded="false"
+                        aria-controls={`${id}-mobile-menu-${linkIndex}`}
+                      >
+                        <span>{text}</span>
+                        <Icon name="tabler:chevron-down" class="w-4 h-4 transition group-open:rotate-180" />
+                      </summary>
+                      <ul id={`${id}-mobile-menu-${linkIndex}`} class="pb-2 px-2">
+                        {links.map(({ text: text2, href: href2 }) => (
+                          <li>
+                            <a
+                              class:list={[
+                                'hta-nav-link hta-focus-ring block min-h-10 rounded-md px-3 py-2 text-base',
+                                { 'is-active': href2 === currentPath },
+                              ]}
+                              aria-current={href2 === currentPath ? 'page' : undefined}
+                              href={href2}
+                            >
+                              {text2}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="mt-3 pt-3 border-t border-[var(--hta-border)] flex items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5">
+            {
+              showRssFeed && (
+                <a class="hta-icon-button hta-focus-ring" aria-label="RSS Feed" href={getAsset('/rss.xml')}>
+                  <Icon name="tabler:rss" class="h-5 w-5" />
+                </a>
+              )
+            }
+          </div>
+          {
+            actions?.length ? (
+              <span class="flex flex-wrap gap-2 justify-end">
+                {actions.map((btnProps) => (
+                  <Button {...btnProps} class="min-h-11 px-5 py-2.5 text-sm font-bold" />
+                ))}
+              </span>
+            ) : (
+              ''
+            )
+          }
+        </div>
       </div>
     </div>
   </div>

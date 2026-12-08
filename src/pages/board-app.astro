@@ -1,32 +1,80 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
+import Button from '~/components/ui/Button.astro';
+import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Board Application',
+  description:
+    'Apply to serve on the Heartland Transpersonal Alliance board and help steward community, education, integration, and harm-reduction programs.',
 };
+const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSc0Pj5z_OkO5SkjWi8jH2iyhtAc7Y6epPmPq6MrngoglqHQqA/viewform';
+const alternateFormatEmail = 'mailto:info@psychedelickc.org?subject=HTA%20Board%20Application%20Access';
 ---
 
 <Layout metadata={metadata}>
-  <HeroText
-    tagline="Board Application"
-    title="Thank you for your interest in serving HTA"
-    subtitle="Complete the application below. We review submissions on a rolling basis."
-  />
+  <section class="institutional-band relative not-prose">
+    <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-12">
+      <p class="section-kicker">Board Application</p>
+      <h1 class="mt-5 max-w-3xl font-heading text-4xl font-semibold leading-[1.04] hta-strong md:text-5xl">
+        Apply to join the HTA board
+      </h1>
+      <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted md:text-xl">
+        Tell us about your experience, interests, and availability. We review applications on a rolling basis.
+      </p>
+    </div>
+  </section>
+  <section class="px-4 py-14 sm:px-6 md:py-16 mx-auto max-w-5xl not-prose">
+    <h2 class="text-center hta-section-title">Board of Directors application</h2>
+    <p class="mt-5 readable-copy">
+      Complete your application in Google Forms. If you need an alternate format, email HTA for help.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-4">
+      <Button variant="primary" href={formUrl}>Open application in Google Forms</Button>
+      <Button href={alternateFormatEmail}>Request an alternate format</Button>
+    </div>
+    <p class="mt-5 text-sm">
+      Read our <a class="text-primary underline" href={getPermalink('/privacy')}>Privacy Policy</a> before sharing your information.
+      Google Forms is a third-party service.
+    </p>
 
-  <section class="px-4 sm:px-6 pb-16 sm:pb-20 mx-auto max-w-5xl not-prose">
-    <div class="rounded-xl border border-slate-200 bg-white shadow-sm p-2 sm:p-4">
-      <iframe
-        src="https://docs.google.com/forms/d/e/1FAIpQLSc0Pj5z_OkO5SkjWi8jH2iyhtAc7Y6epPmPq6MrngoglqHQqA/viewform?embedded=true"
-        width="100%"
-        height="2000"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0"
-        title="HTA Board Application"
+    <div class="surface-panel mt-8 p-6 md:p-8">
+      <h2 class="text-center hta-section-title">Apply on this page</h2>
+      <p class="mt-4 readable-copy">
+        You can also load the Google Form here. Loading it connects to Google and may use third-party cookies. If it
+        does not display, use the direct link above or request an alternate format.
+      </p>
+      <button
+        type="button"
+        class="btn-secondary mt-5"
+        data-load-application
+        aria-controls="application-embed"
+        aria-expanded="false">Load Google Form</button
       >
-        Loading…
-      </iframe>
+      <div id="application-embed" class="mt-5"></div>
+      <template id="application-template">
+        <iframe
+          src={`${formUrl}?embedded=true`}
+          width="100%"
+          height="2000"
+          title="HTA Board Application"
+          class="border-0"></iframe>
+      </template>
     </div>
   </section>
 </Layout>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest<HTMLButtonElement>('[data-load-application]');
+    if (!button || button.getAttribute('aria-expanded') === 'true') return;
+    const template = document.querySelector<HTMLTemplateElement>('#application-template');
+    const container = document.querySelector('#application-embed');
+    if (!template || !container) return;
+    container.append(template.content.cloneNode(true));
+    button.setAttribute('aria-expanded', 'true');
+    button.textContent = 'Google Form loaded';
+  });
+</script>

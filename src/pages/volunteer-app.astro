@@ -1,0 +1,36 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/Button.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Volunteer Application',
+  description:
+    'Apply to volunteer with Heartland Transpersonal Alliance and support its programs, events, and outreach.',
+};
+const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLScrfHsQ6s7X_rr6mZ0zH2z13iGThn2ASQ5Fl56KGxzLbSpVaw/viewform';
+const alternateFormatEmail = 'mailto:info@psychedelickc.org?subject=HTA%20Volunteer%20Application%20Access';
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    title="Volunteer with HTA"
+    subtitle="Tell us which programs and activities interest you, what you’d like to contribute, and when you’re available."
+  />
+
+  <section class="px-4 py-14 sm:px-6 md:py-16 mx-auto max-w-5xl not-prose">
+    <h2 class="text-center hta-section-title">Volunteer interest and application</h2>
+    <p class="mt-5 readable-copy">
+      Complete your application in Google Forms. If you need an alternate format, email HTA for help.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-4">
+      <Button variant="primary" href={formUrl}>Open volunteer application in Google Forms</Button>
+      <Button href={alternateFormatEmail}>Request an alternate format</Button>
+    </div>
+    <p class="mt-5 text-sm">
+      Read our <a class="text-primary underline" href={getPermalink('/privacy')}>Privacy Policy</a> before sharing your information.
+      Google Forms is a third-party service.
+    </p>
+  </section>
+</Layout>

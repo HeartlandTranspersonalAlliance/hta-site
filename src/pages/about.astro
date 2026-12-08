@@ -1,12 +1,42 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import Features2 from '~/components/widgets/Features2.astro';
 import Steps2 from '~/components/widgets/Steps2.astro';
+import ProgramCard from '~/components/ui/ProgramCard.astro';
 
 const metadata = {
   title: 'About HTA',
 };
+
+const values = [
+  {
+    title: 'Community First',
+    description:
+      'We build accessible spaces where people can connect, process, and learn without stigma or gatekeeping.',
+    icon: 'tabler:users-group',
+    accent: 'accent-community',
+  },
+  {
+    title: 'Evidence-Informed Practice',
+    description:
+      'Programs are informed by clinical insight, lived experience, and emerging best practices in harm reduction.',
+    icon: 'tabler:flask-2',
+    accent: 'accent-research',
+  },
+  {
+    title: 'Responsible Integration',
+    description:
+      'We prioritize what happens after intense experiences: integration, support, and sustainable well-being.',
+    icon: 'tabler:circles-relation',
+    accent: 'accent-integration',
+  },
+  {
+    title: 'Harm-Reduction Clarity',
+    description: 'Safety information should be direct, practical, and easy to act on in community settings.',
+    icon: 'tabler:lifebuoy',
+    accent: 'accent-harm-reduction',
+  },
+];
 ---
 
 <Layout metadata={metadata}>
@@ -16,30 +46,50 @@ const metadata = {
     subtitle="Heartland Transpersonal Alliance advances safe, responsible exploration of consciousness through community, education, harm reduction, and integration."
   />
 
-  <Features2
-    title="What guides our work"
-    columns={3}
-    items={[
-      {
-        title: 'Community First',
-        description:
-          'We build accessible spaces where people can connect, process, and learn without stigma or gatekeeping.',
-        icon: 'tabler:users',
-      },
-      {
-        title: 'Evidence-Informed Practice',
-        description:
-          'Programs are informed by clinical insight, lived experience, and emerging best practices in harm reduction.',
-        icon: 'tabler:stethoscope',
-      },
-      {
-        title: 'Responsible Integration',
-        description:
-          'We prioritize what happens after intense experiences: integration, support, and sustainable well-being.',
-        icon: 'tabler:heart-handshake',
-      },
-    ]}
-  />
+  <section class="relative not-prose">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16">
+      <div class="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
+        <div>
+          <p class="section-kicker text-center">Mission</p>
+          <h2 class="text-center mt-5 font-heading text-3xl font-semibold leading-[1.08] md:text-4xl">
+            A regional nonprofit home for careful consciousness work.
+          </h2>
+        </div>
+        <div class="paper-panel p-6 md:p-8">
+          <p class="text-lg leading-relaxed text-muted md:text-xl">
+            HTA exists to strengthen the community systems around education, harm reduction, and integration. The
+            organization gives related initiatives a durable structure for governance, partnerships, and responsible
+            public communication.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="resource-stripe relative not-prose">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16">
+      <div class="mx-auto mb-8 max-w-3xl">
+        <p class="section-kicker text-center">Values</p>
+        <h2 class="text-center mt-5 font-heading text-3xl font-semibold leading-[1.08] md:text-4xl">
+          What guides the work
+        </h2>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {
+          values.map((value) => (
+            <ProgramCard
+              accent={value.accent}
+              icon={value.icon}
+              title={value.title}
+              description={value.description}
+              class="p-5 md:p-6"
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
   <Steps2
     title="How HTA operates"

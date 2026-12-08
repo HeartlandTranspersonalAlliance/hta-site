@@ -1,8 +1,8 @@
 ---
-import { SITE } from 'astrowind:config';
+import logo from '~/assets/images/hta/hta-mark.svg?raw';
 ---
 
-<span class="flex items-center gap-2 self-center text-lg md:text-base font-semibold text-gray-900 whitespace-nowrap">
-  <span class="h-2.5 w-2.5 rounded-full bg-primary inline-block" aria-hidden="true"></span>
-  <span>{SITE?.name}</span>
+<span class="hta-brand">
+  <span class="hta-brand-mark" aria-hidden="true" set:html={logo} />
+  <span class="hta-brand-name">Heartland<br />Transpersonal Alliance</span>
 </span>
