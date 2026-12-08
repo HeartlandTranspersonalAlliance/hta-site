@@ -43,30 +43,24 @@ Failures produce a local `playwright-report/` and `test-results/`, ignored by Gi
 
 Automated axe results do not establish full accessibility conformance. Manual screen-reader, zoom, visual review, Safari/Firefox, real email delivery, and third-party form accessibility remain outside this suite. This pipeline is not a dependency-security audit or a performance budget.
 
-## GitHub and hosting settings
+## Production cutover
 
-Verified during implementation: GitHub Pages uses Actions; the `github-pages` environment permits only the **branch** `main`, has no required reviewers or wait timer, and `main` has no branch protection/ruleset. No setting changes were necessary. Netlify is not an active deployment target according to the owner; obsolete `netlify.toml` is removed. No preview deployment provider is configured.
+`HeartlandTranspersonalAlliance/hta-site` currently serves Jekyll from `master` at `/`. The verified legacy revision is `2f45e14e7ab920e6380913db4d4b45825ae67e60`. The `github-pages` environment permits `main` and `master`. The custom domain is `heartlandta.org`, with HTTPS enforced and `www.heartlandta.org` redirecting to the apex. The Astro release uses the same domain and DNS records.
 
-Rollout and ongoing configuration:
+Before the launch window, verify that `master` still matches the recorded revision, that `main` is allowed to deploy, and that the cutover PR has a green **Website gate**. Record the heads of both branches and the PR head. Verify that the production build serves `/`, uses production canonicals, and includes `dist/CNAME` and `dist/.nojekyll`.
 
-1. The pipeline is active on `main`. Site-affecting pushes automatically validate and deploy; documentation-only changes skip website work unless site changes remain undeployed.
-2. Confirm **Settings → Pages → Build and deployment → Source = GitHub Actions**.
-3. Confirm **Settings → Environments → github-pages** has no required reviewers or wait timer and only `main` under selected deployment branches/tags (branch rule, not a tag wildcard).
-4. Confirm the old standalone deployment workflow has been removed, and disable its historical workflow entry with `gh workflow disable 235574760 --repo HeartlandTranspersonalAlliance/hta-modern` so old manual runs cannot be reused. Disable any independently configured hosting/GitHub App deployment if one is later discovered; it would bypass this gate.
-5. Exercise a real PR and controlled main release. Confirm the gate, artifact SHA, and publishing step in Actions. Local fixtures cannot prove GitHub runner scheduling, token permissions, or OIDC behavior.
+1. Disable the legacy standalone workflow with `gh workflow disable 235566575 --repo HeartlandTranspersonalAlliance/hta-site`.
+2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions**. Confirm the custom domain and HTTPS settings after the switch. GitHub may take time to serve the new deployment.
+3. Mark the cutover PR ready and merge it to `main`. Watch **Validate website**, **Website gate**, and **Deploy Pages** on the resulting `main` SHA. Use `gh workflow run actions.yaml --ref main --repo HeartlandTranspersonalAlliance/hta-site` if the launch push did not start a run. The **Publish Pages** step must succeed for the intended SHA.
+4. Verify the apex, the `www` redirect, and the homepage, About, Initiatives and its legacy anchors, Board, Board Application, Volunteer Application, Contact, and News. Check CSS, images, canonicals, `/feed.xml`, `/rss.xml`, `/sitemap.xml`, and `/sitemap-index.xml`. Open both Google Forms signed out up to the first question and submit neither. Confirm that both `/news/ashley-bennett-secretary-director-of-marketing/` and `/news/board-update-ashley-bennett-elected/` return 404 and are absent from News, feeds, and sitemaps.
+5. Once the Astro release is serving, fast-forward `master` to the prepared rollback commit so a future switch back to Jekyll keeps the announcement unpublished. Follow the branch verification below.
 
-Optional stricter policy, **not enabled**: add a main ruleset requiring PRs, **Website gate** from GitHub Actions, up-to-date branches (or merge queue), one approval, blocked force pushes/deletions, and no routine bypass actors. That conflicts with unrestricted direct pushes. Authors cannot approve their own PRs. If a merge queue is enabled later, retain the `merge_group` trigger; merge groups validate but never deploy.
+The validation job builds, tests, and uploads `dist`. The deployment job publishes that run's artifact after the gate. Only the deployment job has Pages write and OIDC permissions. A green gate by itself does not confirm publication.
 
-## Deployment and rollback
+## Rollback
 
-`dist` is built once, tested, and uploaded by the validation job. The exact same run's Pages artifact is published only after the gate. Deployment does not reinstall dependencies or rebuild. Only the deployment job has Pages write and OIDC permissions; PR code has no production credentials. Checkout does not persist credentials and actions are SHA-pinned.
+For the first release, if the Astro deployment fails or the live checks expose a critical issue, wait for any Astro publication in progress to finish or cancel it and confirm it has stopped. Fetch `origin/master` and `origin/codex/hta-legacy-rollback` while Pages still uses GitHub Actions. If `master` already omits the announcement, use its current head. Otherwise review the diff and fast-forward `master` if the rollback branch descends from it and deletes only `_posts/2025-01-09-ashley-bennett-secretary-director-of-marketing.md`. If `master` has advanced separately, apply the one-file removal on top of its current head and verify the resulting diff before pushing.
 
-Verify the successful **Publish Pages** step and SHA, then reload `https://heartlandtranspersonalalliance.github.io/hta-modern/` and inspect the changed route. A green gate alone does not mean a release happened. Stale or already-published runs intentionally skip publishing.
+Restore **Deploy from a branch → master → / (root)** in Pages settings. Keep `heartlandta.org` and HTTPS enabled. Wait for the legacy Pages build, then verify the homepage, News, the legacy board application route, and that the removed article returns 404 and is absent from `/feed.xml` and `/sitemap.xml`.
 
-To roll back, revert the unwanted site commit on a new commit on `main` (or review it in a PR), then let all checks and the deployment complete. Do not dispatch an old SHA, upload arbitrary output, or recreate an ungated workflow. If a release fails, inspect the job logs and fix/re-run the current main workflow; manual dispatch still detects pending site changes and performs full validation. No human approval is required.
-
-## Implementation verification
-
-Verified locally on macOS through Nix/Node 24: clean `npm ci`, five policy test groups (including temporary Git-history fixtures), Astro/TypeScript, ESLint, Prettier, production build, and all 50 Chromium desktop/mobile tests with `CI=true`. `actionlint` passed. Injecting a missing internal destination into the built homepage caused the route check to fail; the original build was restored and the clean suite passed afterward. Read-only deployment-history detection returned the currently published SHA `2ac9231ecdaf6af8e67351cbf73f3c237fe348a5`.
-
-Rolled out to `main` as `21ba42a74364b88555204cec0b721d6925623d30`. [The first gated release](https://github.com/HeartlandTranspersonalAlliance/hta-modern/actions/runs/35290838827) passed Linux validation, the Website gate, artifact handoff, and OIDC Pages publication. The historical manual deployment workflow is disabled. GitHub concurrency races and PR-specific execution remain covered by local policy tests and configuration review rather than a production stress test.
+If Astro successfully published before the Jekyll rollback, relaunch with a validated site-affecting change on a new `main` SHA. The gate treats the earlier Astro SHA as already published. If Astro publication never succeeded, the current `main` workflow can retry it. For later Astro releases, revert the affected change in a new commit on `main` and verify that the Website gate publishes the revert.

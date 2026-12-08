@@ -85,7 +85,7 @@ export const footerData = {
     {
       ariaLabel: 'GitHub',
       icon: 'tabler:brand-github',
-      href: 'https://github.com/psychedelicsocietyofkansascity/hta-site',
+      href: 'https://github.com/HeartlandTranspersonalAlliance/hta-site',
     },
     {
       ariaLabel: 'RSS',

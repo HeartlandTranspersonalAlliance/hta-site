@@ -2,7 +2,7 @@
 
 ## What was migrated
 
-- Site identity and metadata (`src/config.yaml`) now use Heartland Transpersonal Alliance + GitHub Pages defaults.
+- Site metadata (`src/config.yaml`) uses `https://heartlandta.org` and serves paths from the domain root.
 - Global navigation and footer were rewritten for HTA pages and initiatives (`src/navigation.ts`).
 - Homepage redesigned for a modern nonprofit/corporate feel (`src/pages/index.astro`).
 - Existing program content was repurposed into:
@@ -12,8 +12,7 @@
   - `src/pages/about.astro`
   - `src/pages/contact.astro`
 - News routing switched from `/blog` to `/news`.
-- The existing HTA news post was ported into Astro content collections:
-  - `src/data/post/hta/board-update-ashley-bennett-elected.md`
+- The former board announcement is unpublished in Astro. See the cutover runbook for the corresponding legacy removal.
 - Existing HTA images were copied into:
   - `src/assets/images/hta/` (for Astro components)
   - `public/images/hta/` (for Markdown post images)
@@ -25,9 +24,7 @@ This avoids pulling AstroWind sample posts into HTA news.
 
 ## Next migration steps
 
-- Migrate any additional HTA posts from `hta-site/_posts/` into `src/data/post/hta/`.
-- Add any missing board member profile images/content as needed.
-- Optionally archive/remove unused AstroWind demo routes (`/services`, `/pricing`, `/homes/*`, `/landing/*`).
+- Add new HTA posts to `src/data/post/hta/`.
 
 ## Offline preview build
 
@@ -39,8 +36,6 @@ This avoids pulling AstroWind sample posts into HTA news.
 - Workflow file: `.github/workflows/actions.yaml`
 - Trigger: push to `main`
 - Deploy actions: `actions/upload-pages-artifact`, `actions/deploy-pages` (after the Website gate)
-- Current site target: `https://heartlandtranspersonalalliance.github.io/hta-modern/`
+- Production target is `https://heartlandta.org/`.
 
-This configuration assumes standard GitHub Pages project-site hosting (no custom domain).
-
-Current release gate, documentation-only policy, and rollback procedure: [Website CI](docs/ci.md). The old standalone manual deployment workflow has been removed.
+See the [Website CI and cutover runbook](docs/ci.md) for the release gate and rollback procedure.

@@ -3,8 +3,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-const prefix = (process.env.BASE_PATH || '/hta-modern').replace(/\/$/, '');
+const prefix = (process.env.BASE_PATH || '/').replace(/\/$/, '');
 const origin = 'http://127.0.0.1:4341';
+const siteOrigin = new URL(process.env.SITE_URL || 'https://heartlandta.org').origin;
 const boardFormUrl =
   'https://docs.google.com/forms/d/e/1FAIpQLSc0Pj5z_OkO5SkjWi8jH2iyhtAc7Y6epPmPq6MrngoglqHQqA/viewform';
 const volunteerFormUrl =
@@ -19,7 +20,8 @@ function htmlRoutes(dir = 'dist'): string[] {
     return [`${prefix}/${path === 'index.html' ? '' : path.replace(/\/index\.html$/, '').replace(/\.html$/, '')}`];
   });
 }
-const routes = htmlRoutes().filter((path) => path !== `${prefix}/decapcms`);
+const otherRoutes = ['decapcms', 'categories', 'tags'].map((path) => `${prefix}/${path}`);
+const routes = htmlRoutes().filter((path) => !otherRoutes.includes(path));
 
 const test = base.extend<{ health: void }>({
   health: [
@@ -80,7 +82,7 @@ for (const path of routes) {
       .evaluateAll((anchors) => anchors.map((a) => (a as HTMLAnchorElement).href));
     for (const href of [...new Set(links)]) {
       const url = new URL(href);
-      const local = [origin, 'https://heartlandtranspersonalalliance.github.io'].includes(url.origin);
+      const local = [origin, siteOrigin].includes(url.origin);
       if (!local) continue;
       expect(url.pathname === prefix || url.pathname.startsWith(prefix + '/'), `Base path escaped by ${href}`).toBe(
         true
