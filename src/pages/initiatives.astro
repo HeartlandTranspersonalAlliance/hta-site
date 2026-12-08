@@ -13,6 +13,7 @@ const metadata = {
 const initiatives = [
   {
     name: 'Kansas City Psychedelic Integration Circle',
+    id: 'the-kansas-city-psychedelic-integration-circle',
     summary:
       'A confidential community focused on processing experiences outside the ordinary within a supportive, non-judgmental peer environment.',
     href: 'https://kc-psychedelic.com',
@@ -23,6 +24,7 @@ const initiatives = [
   },
   {
     name: 'Psychedelic Society of Kansas City',
+    id: 'the-psychedelic-society-of-kansas-city',
     summary:
       'A community hub with in-person events exploring the intersection of psychedelics in art, culture, and medicine.',
     href: 'https://psychedelickc.org',
@@ -33,6 +35,7 @@ const initiatives = [
   },
   {
     name: 'Safe Journey Sanctum',
+    id: 'safe-journey-sanctum',
     summary:
       'Compassionate, evidence-based peer support and overdose prevention at festivals and live events, including harm-reduction and Narcan training.',
     href: 'https://safejourneysanctum.org',
@@ -100,6 +103,7 @@ const infrastructure = [
         {
           initiatives.map((initiative) => (
             <ProgramCard
+              id={initiative.id}
               accent={initiative.accent}
               icon={initiative.icon}
               label={initiative.label}
@@ -107,7 +111,7 @@ const infrastructure = [
               description={initiative.summary}
               href={initiative.href}
               cta={initiative.cta}
-              class="min-h-[23rem]"
+              class="min-h-[23rem] scroll-mt-24"
               descriptionClass="mb-0"
             />
           ))
