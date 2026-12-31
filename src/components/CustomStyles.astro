@@ -1,46 +1,59 @@
----
-import '@fontsource-variable/inter';
----
-
 <style is:inline>
   :root {
-    --aw-font-sans: 'Inter Variable';
-    --aw-font-serif: 'Inter Variable';
-    --aw-font-heading: 'Inter Variable';
-
-    --aw-color-primary: rgb(13 74 156);
-    --aw-color-secondary: rgb(15 118 110);
-    --aw-color-accent: rgb(8 47 73);
-
-    --aw-color-text-heading: rgb(15 23 42);
-    --aw-color-text-default: rgb(30 41 59);
-    --aw-color-text-muted: rgb(51 65 85 / 80%);
-    --aw-color-bg-page: rgb(248 250 252);
-
-    --aw-color-bg-page-dark: rgb(3 6 32);
-
-    ::selection {
-      background-color: rgb(191 219 254);
-    }
-  }
-
-  .dark {
-    --aw-font-sans: 'Inter Variable';
-    --aw-font-serif: 'Inter Variable';
-    --aw-font-heading: 'Inter Variable';
-
-    --aw-color-primary: rgb(59 130 246);
-    --aw-color-secondary: rgb(45 212 191);
-    --aw-color-accent: rgb(56 189 248);
-
-    --aw-color-text-heading: rgb(241 245 249);
-    --aw-color-text-default: rgb(226 232 240);
-    --aw-color-text-muted: rgb(148 163 184);
-    --aw-color-bg-page: rgb(2 6 23);
-
-    ::selection {
-      background-color: rgb(30 64 175);
-      color: rgb(248 250 252);
-    }
+    color-scheme: dark;
+    --aw-font-sans: 'Source Sans 3 Variable', 'Segoe UI', sans-serif;
+    --aw-font-heading: 'Space Grotesk Variable', 'Avenir Next', sans-serif;
+    --aw-font-serif: Georgia, serif;
+    --hta-bg: #141d1c;
+    --hta-surface: #202e2c;
+    --hta-border: #3f534e;
+    --hta-text-strong: #e5eee9;
+    --hta-text: #bdcec7;
+    --hta-text-muted: #acbeb7;
+    --hta-accent-ink: #172421;
+    --hta-surface-raised: #293a36;
+    --hta-hero-highlight: #243a34;
+    --hta-accent-primary: #9bd9c6;
+    --hta-accent-primary-rgb: 155 217 198;
+    --hta-border-strong: #748d85;
+    --hta-link: var(--hta-accent-primary);
+    --hta-link-hover: #b6eedc;
+    --hta-focus: var(--hta-link);
+    --hta-ink: var(--hta-text-strong);
+    --hta-institutional: var(--hta-text-strong);
+    --hta-bg-soft: var(--hta-bg);
+    --hta-paper: var(--hta-surface);
+    --hta-research: var(--hta-link);
+    --hta-education: var(--hta-link);
+    --hta-community: var(--hta-link);
+    --hta-integration: var(--hta-link);
+    --hta-harm-reduction: var(--hta-link);
+    --hta-icon: var(--hta-link);
+    --hta-icon-strong: var(--hta-link-hover);
+    --hta-icon-bg: rgba(var(--hta-accent-primary-rgb) / 0.08);
+    --hta-icon-border: var(--hta-border-strong);
+    --hta-nav-active: var(--hta-link-hover);
+    --hta-nav-active-bg: var(--hta-icon-bg);
+    --hta-hero-bg: #182522;
+    --hta-cta-bg: var(--hta-surface);
+    --hta-cta-text: var(--hta-text-strong);
+    --hta-cta-muted: var(--hta-text);
+    --hta-cta-border: var(--hta-border);
+    --hta-footer-bg: var(--hta-bg);
+    --hta-footer-text: var(--hta-text-strong);
+    --hta-footer-muted: var(--hta-text);
+    --hta-footer-border: var(--hta-border);
+    --hta-shadow: rgba(0, 0, 0, 0.22);
+    --aw-color-primary: var(--hta-link);
+    --aw-color-secondary: var(--hta-text-strong);
+    --aw-color-accent: var(--hta-link);
+    --aw-color-text-heading: var(--hta-text-strong);
+    --aw-color-text-default: var(--hta-text);
+    --aw-color-text-muted: var(--hta-text-muted);
+    --aw-color-bg-page: var(--hta-bg);
+    --aw-color-bg-page-dark: var(--hta-bg);
+    --aw-surface: var(--hta-surface);
+    --aw-border: var(--hta-border);
+    --bg: var(--hta-bg);
   }
 </style>

@@ -2,11 +2,12 @@
 import { getPermalink } from '~/utils/permalinks';
 ---
 
-<div
-  class="text-sm bg-slate-900 text-slate-100 hidden md:flex gap-1 overflow-hidden px-3 py-2 relative text-ellipsis whitespace-nowrap"
->
-  <span class="bg-slate-100 text-slate-900 font-semibold px-1 py-0.5 text-xs inline-block">HTA</span>
-  <a href={getPermalink('/initiatives')} class="hover:underline font-medium"
-    >Community, education, harm reduction, and integration in Kansas City »</a
+<div class="hidden md:flex justify-center px-3 pt-3">
+  <a
+    href={getPermalink('/initiatives')}
+    class="hta-focus-ring paper-panel px-4 py-2 text-sm font-semibold text-muted hover:text-[var(--hta-link-hover)] transition md:text-base"
   >
+    <span class="mr-2 font-heading uppercase text-[var(--hta-link)]">HTA</span>
+    Community, Education & Harm Reduction in KC
+  </a>
 </div>

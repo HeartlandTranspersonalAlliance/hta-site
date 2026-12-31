@@ -2,12 +2,11 @@
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import Image from '~/components/common/Image.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPermalink } from '~/utils/permalinks';
 
 import daleImage from '~/assets/images/hta/dale-bio2.jpg';
 import christineImage from '~/assets/images/hta/christine-bio.jpg';
-import elizabethImage from '~/assets/images/hta/liz-bio-3.png';
-import ashleyImage from '~/assets/images/hta/ashley-bio.jpg';
 import nateImage from '~/assets/images/hta/nate-bio.jpg';
 
 const metadata = {
@@ -30,18 +29,6 @@ const members = [
     bio: 'Professor of Psychology at Missouri Western State University with peer-counseling and integration leadership experience through The Zendo Project, Fireside Project, and regional psychedelic education networks.',
   },
   {
-    name: 'Elizabeth Wells',
-    role: 'Secretary',
-    image: elizabethImage,
-    bio: "Master's-prepared nurse with over a decade of clinical experience and active work in trauma-informed care, harm reduction, and psychedelic-assisted psychotherapy pathways.",
-  },
-  {
-    name: 'Ashley Bennett',
-    role: 'Director of Marketing',
-    image: ashleyImage,
-    bio: 'Leads HTA marketing, social campaigns, and community outreach with a focus on accessibility, responsible communication, and harm-reduction-aligned public education.',
-  },
-  {
     name: 'Nate Beam',
     role: 'Treasurer',
     image: nateImage,
@@ -53,33 +40,61 @@ const members = [
 <Layout metadata={metadata}>
   <HeroText
     tagline="Board of Directors"
-    title="Mission-aligned leadership in Kansas City"
+    title="Kansas City leadership"
     subtitle="We are seeking motivated professionals in community activism, medicine, psychotherapy, social work, and education."
     callToAction={{ text: 'Apply Now', href: getPermalink('/board-app') }}
   />
 
-  <section class="px-4 sm:px-6 pb-16 sm:pb-20 mx-auto max-w-7xl not-prose">
-    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+  <section class="px-4 py-14 sm:px-6 md:py-16 mx-auto max-w-7xl not-prose">
+    <div class="mb-8 mx-auto grid max-w-3xl gap-6 text-center">
+      <div>
+        <p class="section-kicker text-center">Governance</p>
+        <h2 class="text-center mt-5 font-heading text-3xl font-medium leading-[1.15] md:text-4xl">Mission stewards</h2>
+      </div>
+      <p class="max-w-3xl text-lg leading-relaxed text-muted">
+        HTA's board supports the organizational systems behind integration, education, harm reduction, and community
+        partnerships.
+      </p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-3 lg:gap-8">
       {
         members.map((member) => (
-          <article class="rounded-xl border border-slate-200 bg-white shadow-sm p-6">
-            <div class="flex items-center gap-4 mb-4">
+          <article class="hta-card field-card flex flex-col rounded-lg p-5 transition duration-200 md:p-6">
+            <div class="flex flex-col items-center gap-5 text-center">
               <Image
                 src={member.image}
-                alt={member.name}
+                alt={`Portrait of ${member.name}`}
                 width={112}
                 height={112}
-                class="h-28 w-28 rounded-full object-cover"
+                widths={[112, 224]}
+                class="aspect-square h-28 w-28 rounded-full border border-[var(--hta-border)] object-cover"
               />
               <div>
-                <h2 class="text-xl font-bold tracking-tight">{member.name}</h2>
-                <p class="text-secondary font-semibold">{member.role}</p>
+                <h3 class="hta-strong font-heading text-xl font-semibold">{member.name}</h3>
+                <p class="font-semibold text-[var(--hta-link)]">{member.role}</p>
               </div>
             </div>
-            <p class="text-muted">{member.bio}</p>
+            <p class="hta-muted readable-copy mt-5 text-base">{member.bio}</p>
           </article>
         ))
       }
     </div>
   </section>
+
+  <CallToAction
+    title="Help build the next phase"
+    subtitle="Board service supports governance, community programs, fundraising, partnerships, and responsible public communication. HTA is actively expanding capacity with people who can help steward the next stage."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Apply for Board',
+        href: getPermalink('/board-app'),
+      },
+      {
+        text: 'Contact HTA',
+        href: getPermalink('/contact'),
+      },
+    ]}
+  />
 </Layout>

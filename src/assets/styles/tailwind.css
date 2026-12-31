@@ -1,92 +1,434 @@
+@import '@fontsource-variable/space-grotesk/index.css';
+@import '@fontsource-variable/source-sans-3/index.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    font-size: 17px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+  body {
+    font-family: var(--aw-font-sans), sans-serif;
+    color: var(--hta-text);
+    background: var(--hta-bg);
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--aw-font-heading), sans-serif;
+    font-weight: 500;
+    color: var(--hta-text-strong);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--hta-link);
+    color: var(--hta-accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--hta-focus);
+    outline-offset: 4px;
+  }
+}
+
 @layer utilities {
-  .bg-page {
-    background-color: var(--aw-color-bg-page);
-  }
+  .bg-page,
+  .bg-light,
   .bg-dark {
-    background-color: var(--aw-color-bg-page-dark);
+    background-color: var(--hta-bg);
   }
-  .bg-light {
-    background-color: var(--aw-color-bg-page);
+  .text-page,
+  .text-muted,
+  .hta-muted {
+    color: var(--hta-text);
   }
-  .text-page {
-    color: var(--aw-color-text-page);
+  .hta-strong {
+    color: var(--hta-text-strong);
   }
-  .text-muted {
-    color: var(--aw-color-text-muted);
+  .section-kicker,
+  .hta-section-eyebrow {
+    color: var(--hta-link);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .surface-panel,
+  .surface-card,
+  .organic-panel,
+  .field-card,
+  .hta-card,
+  .editorial-card,
+  .paper-panel {
+    position: relative;
+    color: var(--hta-text);
+    background: var(--hta-surface);
+    border: 1px solid var(--hta-border);
+    border-radius: 0.5rem;
+  }
+  .resource-stripe .paper-panel,
+  .resource-stripe .editorial-card,
+  .resource-stripe .hta-card {
+    background: var(--hta-surface-raised);
+  }
+  .institutional-band {
+    color: var(--hta-text);
+    background: linear-gradient(125deg, var(--hta-hero-bg), var(--hta-bg) 70%);
+    border-bottom: 1px solid var(--hta-border);
+  }
+  .cta-band {
+    color: var(--hta-cta-text);
+    background: var(--hta-cta-bg);
+    border: 1px solid var(--hta-border);
+    border-radius: 0.5rem;
+  }
+  .resource-stripe {
+    background: var(--hta-hero-bg);
+    border-block: 1px solid var(--hta-border);
+  }
+  .accent-research,
+  .accent-education,
+  .accent-harm-reduction,
+  .accent-community,
+  .accent-integration,
+  .accent-institutional {
+    --hta-card-accent: var(--hta-link);
   }
 }
 
 @layer components {
+  .hta-focus-ring:focus-visible {
+    outline: 2px solid var(--hta-focus);
+    outline-offset: 4px;
+  }
+  .hta-nav-shell {
+    background: var(--hta-bg);
+    border-color: var(--hta-border);
+  }
+  .hta-logo-plate {
+    color: var(--hta-text-strong);
+  }
+  .hta-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hta-brand-mark {
+    display: block;
+    width: 4.5rem;
+    aspect-ratio: 3 / 1;
+    flex: none;
+  }
+  .hta-brand-mark svg {
+    display: block;
+    fill: var(--hta-link);
+    width: 100%;
+    height: 100%;
+  }
+  .hta-section-title {
+    @apply font-heading text-3xl font-medium leading-[1.15] md:text-4xl;
+  }
+  .hta-brand-name {
+    max-width: 9rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--hta-text-strong);
+  }
+  .hta-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.65rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 0.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--hta-text);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4rem;
+    transition:
+      color 160ms,
+      background-color 160ms;
+  }
+  .hta-nav-link:hover {
+    color: var(--hta-link-hover);
+    background: var(--hta-icon-bg);
+  }
+  .hta-nav-link[aria-current='page'],
+  .hta-nav-link.is-active,
+  .hta-nav-link[data-active='true'] {
+    color: var(--hta-link-hover);
+    text-decoration-line: underline;
+  }
+  .hta-button-primary {
+    color: var(--hta-accent-ink);
+    background: var(--hta-link);
+    border-color: var(--hta-link);
+  }
+  .hta-button-primary:hover {
+    color: var(--hta-accent-ink);
+    background: var(--hta-link-hover);
+    border-color: var(--hta-link-hover);
+  }
+  .hta-button-secondary {
+    color: var(--hta-text-strong);
+    background: transparent;
+    border-color: var(--hta-border-strong);
+  }
+  .hta-button-secondary:hover {
+    color: var(--hta-link-hover);
+    background: var(--hta-icon-bg);
+    border-color: var(--hta-link);
+  }
   .btn {
-    @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+    @apply hta-focus-ring inline-flex items-center justify-center gap-2 border text-center text-base leading-snug cursor-pointer;
+    min-height: 3rem;
+    border-radius: 0.25rem;
+    padding: 0.78rem 1.4rem;
+    font-weight: 600;
+    transition:
+      background-color 160ms,
+      color 160ms,
+      border-color 160ms;
   }
-
   .btn-primary {
-    @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+    @apply btn hta-button-primary;
   }
-
   .btn-secondary {
-    @apply btn;
+    @apply btn hta-button-secondary;
   }
-
   .btn-tertiary {
-    @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
+    @apply btn border-transparent bg-transparent px-2 py-2;
+    color: var(--hta-link);
+  }
+  .btn-tertiary:hover {
+    color: var(--hta-link-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .hta-icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.55rem;
+    height: 2.55rem;
+    flex: none;
+    color: var(--hta-link);
+    background: var(--hta-icon-bg);
+    border-radius: 0.4rem;
+  }
+  .hta-icon-badge svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    stroke-width: 1.6;
+  }
+  .hta-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.65rem;
+    height: 2.65rem;
+    color: var(--hta-link);
+    border-radius: 0.25rem;
+  }
+  .hta-icon-button:hover {
+    color: var(--hta-link-hover);
+    background: var(--hta-icon-bg);
+  }
+  .program-card {
+    position: relative;
+    min-height: 100%;
+  }
+  .resource-card {
+    border-left: 1px solid var(--hta-border);
+  }
+  .readable-copy {
+    max-width: 65ch;
+    line-height: 1.65;
+  }
+  .impact-number {
+    font-family: var(--aw-font-heading);
+    color: var(--hta-text-strong);
+    font-size: clamp(2.25rem, 5vw, 4.25rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .footer-shell {
+    color: var(--hta-footer-text);
+    background: var(--hta-footer-bg);
+    border-top: 1px solid var(--hta-border);
+  }
+  .form-field {
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid var(--hta-border-strong);
+    border-radius: 0.25rem;
+    background: var(--hta-surface);
+    color: var(--hta-text-strong);
+    padding: 0.78rem 0.9rem;
+  }
+  .form-field::placeholder {
+    color: var(--hta-text-muted);
+    opacity: 1;
+  }
+  .form-field:focus {
+    outline: 2px solid var(--hta-focus);
+    outline-offset: 2px;
+  }
+  .form-checkbox {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--hta-link);
+  }
+  .hta-badge {
+    @apply inline-flex rounded-full px-3 py-1 text-xs font-semibold;
+    color: var(--hta-link-hover);
+    background: var(--hta-icon-bg);
+    border: 1px solid var(--hta-border);
+  }
+  .home-hero {
+    position: relative;
+    background: radial-gradient(ellipse at 78% 14%, var(--hta-hero-highlight), transparent 65%), var(--hta-bg);
+    overflow: hidden;
+    border-bottom: 1px solid var(--hta-border);
+  }
+  .home-hero-inner {
+    position: relative;
+    max-width: 80rem;
+    margin: auto;
+    padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 3vw, 1.5rem) clamp(2.5rem, 7vw, 4rem);
+  }
+  .home-hero h1 {
+    position: relative;
+    max-width: 14ch;
+    font-size: clamp(2.4rem, 5.9vw, 5.3rem);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.055em;
+  }
+  .hero-angle {
+    position: absolute;
+    width: 26rem;
+    height: 26rem;
+    right: 1.5rem;
+    top: 4rem;
+    color: var(--hta-border);
+    pointer-events: none;
+  }
+  .hero-angle::before,
+  .hero-angle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+  }
+  .hero-angle::before {
+    clip-path: polygon(0 0, 100% 100%, 78% 100%, 16% 38%, 16% 78%, 56% 78%, 72% 94%, 16% 94%, 16% 100%, 0 100%);
+  }
+  .hero-angle::after {
+    clip-path: polygon(25% 0, 100% 0, 100% 75%);
+  }
+  .skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--hta-surface);
+    color: var(--hta-link);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: translateY(0);
   }
 }
 
-#header.scroll > div:first-child {
-  @apply bg-page md:bg-white/90 md:backdrop-blur-md;
-  box-shadow: 0 0.375rem 1.5rem 0 rgb(140 152 164 / 13%);
+/* Match Tailwind Typography’s nested text, rules and code to the same palette. */
+.dark .prose.prose {
+  --tw-prose-body: var(--hta-text);
+  --tw-prose-headings: var(--hta-text-strong);
+  --tw-prose-lead: var(--hta-text);
+  --tw-prose-links: var(--hta-link);
+  --tw-prose-bold: var(--hta-text-strong);
+  --tw-prose-counters: var(--hta-text-muted);
+  --tw-prose-bullets: var(--hta-link);
+  --tw-prose-hr: var(--hta-border);
+  --tw-prose-quotes: var(--hta-text-strong);
+  --tw-prose-quote-borders: var(--hta-border-strong);
+  --tw-prose-captions: var(--hta-text-muted);
+  --tw-prose-kbd: var(--hta-text-strong);
+  --tw-prose-kbd-shadows: 155 217 198;
+  --tw-prose-code: var(--hta-text-strong);
+  --tw-prose-pre-code: var(--hta-text);
+  --tw-prose-pre-bg: var(--hta-bg);
+  --tw-prose-th-borders: var(--hta-border-strong);
+  --tw-prose-td-borders: var(--hta-border);
 }
-.dark #header.scroll > div:first-child,
-#header.scroll.dark > div:first-child {
-  @apply bg-page md:bg-[#030621e6] border-b border-gray-500/20;
-  box-shadow: none;
-}
-/* #header.scroll > div:last-child {
-  @apply py-3;
-} */
 
-#header.expanded nav {
-  position: fixed;
-  top: 70px;
-  left: 0;
-  right: 0;
-  bottom: 70px !important;
-  padding: 0 5px;
+@media (max-width: 1023px) {
+  #header:has([data-aw-toggle-menu][aria-expanded='true']) {
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .hero-angle {
+    width: 18rem;
+    height: 18rem;
+    right: -3rem;
+    top: 6rem;
+    opacity: 0.4;
+  }
 }
-
-.dropdown:focus .dropdown-menu,
-.dropdown:focus-within .dropdown-menu,
+@media (max-width: 639px) {
+  .home-hero-inner {
+    padding: 3.5rem 1rem 2.5rem;
+  }
+  .hero-angle {
+    display: none;
+  }
+  .hta-brand-mark {
+    width: 3.8rem;
+  }
+  .hta-brand-name {
+    font-size: 0.82rem;
+    max-width: 8rem;
+  }
+}
+#header.scroll .hta-nav-shell {
+  border-color: var(--hta-border-strong);
+}
+.dropdown button[aria-expanded='true'] + .dropdown-menu,
 .dropdown:hover .dropdown-menu {
   display: block;
 }
-
 [astro-icon].icon-light > * {
   stroke-width: 1.2;
 }
-
 [astro-icon].icon-bold > * {
-  stroke-width: 2.4;
+  stroke-width: 2.2;
 }
-
-[data-aw-toggle-menu] path {
-  @apply transition;
-}
-[data-aw-toggle-menu].expanded g > path:first-child {
-  @apply -rotate-45 translate-y-[15px] translate-x-[-3px];
-}
-
-[data-aw-toggle-menu].expanded g > path:last-child {
-  @apply rotate-45 translate-y-[-8px] translate-x-[14px];
-}
-
-/* To deprecated */
-
 .dd *:first-child {
   margin-top: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

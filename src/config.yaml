@@ -18,7 +18,7 @@ metadata:
   openGraph:
     site_name: Heartland Transpersonal Alliance
     images:
-      - url: '~/assets/images/hta/hero-image.jpg'
+      - url: '~/assets/images/hta_social_share.png'
         width: 1200
         height: 630
     type: website
@@ -69,4 +69,4 @@ analytics:
       id: null
 
 ui:
-  theme: 'light:only'
+  theme: 'dark:only'

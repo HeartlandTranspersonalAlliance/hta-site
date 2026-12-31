@@ -1,5 +1,6 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { copyFile } from 'node:fs/promises';
 
 import { defineConfig } from 'astro/config';
 
@@ -69,6 +70,18 @@ export default defineConfig({
     astrowind({
       config: './src/config.yaml',
     }),
+    {
+      name: 'legacy-site-urls',
+      hooks: {
+        'astro:config:setup': ({ config, updateConfig }) => {
+          const newsPath = `${config.base.replace(/\/$/, '')}/news`;
+          updateConfig({ redirects: { '/categories': newsPath, '/tags': newsPath } });
+        },
+        'astro:build:done': async ({ dir }) => {
+          await copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir));
+        },
+      },
+    },
   ],
 
   image: {
