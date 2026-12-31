@@ -67,6 +67,14 @@ jobs:
       - run: npm run test:policy
       - run: npm run check
       - run: npm run build
+      - name: Check Matrix discovery and hidden Pages files
+        run: |
+          cmp public/.well-known/matrix/client dist/.well-known/matrix/client
+          cmp public/.well-known/matrix/server dist/.well-known/matrix/server
+          # The uploader must include .well-known, but no unreviewed hidden files.
+          find dist -path '*/.*' -print | LC_ALL=C sort | diff -u - <(printf '%s\n' \
+            dist/.nojekyll dist/.well-known dist/.well-known/matrix \
+            dist/.well-known/matrix/client dist/.well-known/matrix/server)
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Upload browser failures
@@ -84,6 +92,8 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
+          # Keep Matrix discovery under /.well-known/ in the Pages archive.
+          include-hidden-files: true
           retention-days: 7
 
   gate:
