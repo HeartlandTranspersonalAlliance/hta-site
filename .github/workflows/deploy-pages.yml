@@ -37,6 +37,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check Matrix discovery
+        run: |
+          cmp public/.well-known/matrix/client dist/.well-known/matrix/client
+          cmp public/.well-known/matrix/server dist/.well-known/matrix/server
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
