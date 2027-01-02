@@ -118,9 +118,7 @@ for (const path of [
   '/contact',
   '/pricing',
   '/services',
-  '/war-on-drugs',
-  '/bylaws',
-  '/code-of-conduct',
+  '/news/lucidity',
 ]) {
   test(`accessibility: ${path || '/'}`, async ({ page }) => {
     await page.goto(`${prefix}/${path.replace(/^\//, '')}`);
@@ -232,29 +230,23 @@ for (const viewport of [
   });
 }
 
-test('governance pages are reachable and cross-linked', async ({ page }, testInfo) => {
+test('governance drafts stay unpublished during board review', async ({ page, request }) => {
   await page.goto(`${prefix}/`);
-  if (testInfo.project.name === 'mobile') {
-    await page.getByRole('button', { name: 'Toggle Menu' }).click();
-    const nav = page.getByRole('navigation', { name: 'Mobile navigation' });
-    await nav.getByText('Governance', { exact: true }).click();
-    await nav.getByRole('link', { name: 'Bylaws', exact: true }).click();
-  } else {
-    const nav = page.getByRole('navigation', { name: 'Main navigation' });
-    await nav.getByRole('button', { name: 'Governance' }).focus();
-    await nav.getByRole('link', { name: 'Bylaws', exact: true }).click();
+  for (const slug of ['war-on-drugs', 'bylaws', 'code-of-conduct']) {
+    await expect(page.locator(`a[href="${prefix}/${slug}"]`)).toHaveCount(0);
+    expect((await request.get(`${prefix}/${slug}`)).status()).toBe(404);
+    const sitemap = await request.get(`${prefix}/sitemap-0.xml`);
+    expect(await sitemap.text()).not.toMatch(new RegExp(`/${slug}/?<`));
   }
-  await expect(page).toHaveURL(/\/bylaws$/);
-  const main = page.getByRole('main');
-  await main.getByRole('link', { name: 'Ethical Code of Conduct', exact: true }).click();
-  await expect(page).toHaveURL(/\/code-of-conduct$/);
-  await main
-    .getByRole('navigation', { name: 'On this page' })
-    .getByRole('link', { name: 'Independent review and recusal' })
-    .click();
-  await expect(page).toHaveURL(/#independent-review$/);
-  await main.getByRole('link', { name: 'War on Drugs & Restorative Justice', exact: true }).last().click();
-  await expect(page).toHaveURL(/\/war-on-drugs$/);
+});
+
+test('Lucidity announcement is listed and readable', async ({ page, request }) => {
+  await page.goto(`${prefix}/news`);
+  await page.getByRole('link', { name: 'Introducing Lucidity' }).click();
+  await expect(page).toHaveURL(/\/news\/lucidity$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Introducing Lucidity');
+  await expect(page.getByRole('main')).toContainText('Out Of Your Element');
+  expect(await (await request.get(`${prefix}/rss.xml`)).text()).toContain('/news/lucidity');
 });
 
 // This shipped admin shell requires third-party identity; CI does not authenticate.
@@ -313,9 +305,9 @@ test('dark reading surfaces and primary actions keep contrast', async ({ page, i
   expect(markdown.background).toBeLessThan(0.12);
   expect(markdown.contrast).toBeGreaterThanOrEqual(4.5);
 
-  await page.goto(`${prefix}/bylaws`);
-  const governance = await page.locator('main .document-body p').first().evaluate(renderedContrast);
-  expect(governance.background).toBeLessThan(0.12);
-  expect(governance.contrast).toBeGreaterThanOrEqual(4.5);
+  await page.goto(`${prefix}/news/lucidity`);
+  const article = await page.locator('main .prose p').first().evaluate(renderedContrast);
+  expect(article.background).toBeLessThan(0.12);
+  expect(article.contrast).toBeGreaterThanOrEqual(4.5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
